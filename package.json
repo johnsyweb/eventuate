@@ -76,7 +76,7 @@
     "webpack": "^5.111.1",
     "webpack-cli": "^7.2.3"
   },
-  "packageManager": "aube@1.25.1",
+  "packageManager": "aube@2.11.3",
   "engines": {
     "node": ">=24.10.0"
   },
