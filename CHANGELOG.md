@@ -1,3 +1,10 @@
+## [1.22.5](https://github.com/johnsyweb/eventuate/compare/v1.22.4...v1.22.5) (2026-12-20)
+
+### Bug Fixes
+
+* **deps:** regenerate aube-lock.yaml for the semantic-release 8 upgrade ([4c08690](https://github.com/johnsyweb/eventuate/commit/4c086901d1da8092dbb1fca645abc2ba6b1f0ace)), references [#298](https://github.com/johnsyweb/eventuate/issues/298)
+* **docs:** depend on bigdecimal explicitly ([4931300](https://github.com/johnsyweb/eventuate/commit/49313007066a9e33e3f16f6454b7c60e5beea810)), references [#299](https://github.com/johnsyweb/eventuate/issues/299)
+
 ## [1.22.4](https://github.com/johnsyweb/eventuate/compare/v1.22.3...v1.22.4) (2026-12-20)
 
 ### Bug Fixes
