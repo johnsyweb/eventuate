@@ -37,7 +37,7 @@
     <meta property="og:description" content="{{ page_description }}" />
 
     <meta property="og:title" content="{{ page.title | default: 'Eventuate' }}" />
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    <meta property="og:url" content="{{ page.url | absolute_url }}" />
     {% if page.date %}
     <meta property="og:type" content="article" />
     {% else %}
