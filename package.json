@@ -120,6 +120,7 @@
     ]
   },
   "release": {
+    "repositoryUrl": "git@github.com:johnsyweb/eventuate.git",
     "branches": [
       "main"
     ],
