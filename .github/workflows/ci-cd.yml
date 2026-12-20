@@ -235,7 +235,17 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          # HTTPS GITHUB_TOKEN cannot bypass require-ci-clean-build; push via deploy key.
           persist-credentials: false
+
+      - name: Install SSH deploy key
+        uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.RELEASE_DEPLOY_KEY }}
+
+      - name: Use SSH remote for release pushes
+        run:
+          git remote set-url origin git@github.com:${{ github.repository }}.git
 
       - name: Setup mise
         uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
