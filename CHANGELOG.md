@@ -1,3 +1,12 @@
+## [1.22.2](https://github.com/johnsyweb/eventuate/compare/v1.22.1...v1.22.2) (2026-12-20)
+
+### Bug Fixes
+
+* **ci:** add renovate-verify twin for non-Renovate PRs ([30ed0ae](https://github.com/johnsyweb/eventuate/commit/30ed0aef86c1b95e28bf1adbc39a2aaf78307111))
+* **ci:** push semantic-release changelog commits over SSH ([ff657cf](https://github.com/johnsyweb/eventuate/commit/ff657cffbbbd63bab9351bcea72ecc50dcccf519))
+* **deps:** raise transitive security overrides past age gate ([bd5901e](https://github.com/johnsyweb/eventuate/commit/bd5901e29626d743058ca76fde470b1abf17a9c2))
+* **release:** force SSH repositoryUrl for changelog pushes ([e261314](https://github.com/johnsyweb/eventuate/commit/e261314f6f3e900953e166779c1c63ac6d248173))
+
 ## [1.22.1](https://github.com/johnsyweb/eventuate/compare/v1.22.0...v1.22.1) (2026-10-25)
 
 
