@@ -1,3 +1,9 @@
+## [1.22.4](https://github.com/johnsyweb/eventuate/compare/v1.22.3...v1.22.4) (2026-12-20)
+
+### Bug Fixes
+
+* **docs:** shorten the home page meta description to 150 characters ([8df67db](https://github.com/johnsyweb/eventuate/commit/8df67db635ba7806b7fdb033ac4b85b5625085a2))
+
 ## [1.22.3](https://github.com/johnsyweb/eventuate/compare/v1.22.2...v1.22.3) (2026-12-20)
 
 ### Bug Fixes
