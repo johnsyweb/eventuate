@@ -29,11 +29,7 @@ concurrency:
 
 jobs:
   # Validation jobs - run in parallel.
-  # Renovate PRs are gated by aube-lock (./script/cibuild + Check Run mirrors).
   lint:
-    if:
-      &not-renovate-pr github.event_name != 'pull_request' || github.actor !=
-      'renovate[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -58,7 +54,6 @@ jobs:
         run: mise run test:lint
 
   test:
-    if: *not-renovate-pr
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -83,7 +78,6 @@ jobs:
         run: mise run test:units
 
   lighthouse:
-    if: *not-renovate-pr
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -117,7 +111,6 @@ jobs:
 
   # Build after all validation passes
   build:
-    if: *not-renovate-pr
     needs: [lint, test]
     runs-on: ubuntu-latest
     steps:
@@ -155,18 +148,16 @@ jobs:
             docs/eventuate.user.js
           retention-days: 1
 
-  # Branch ruleset requires renovate-verify. aube-lock publishes it on renovate/**
-  # pushes; this job covers every other pull request so merges are not blocked.
+  # Branch ruleset requires renovate-verify. aube-lock also publishes it on
+  # renovate/** pushes. Never skip required jobs on Renovate PRs: GitHub counts
+  # a skipped check as passing, so auto-merge would fire before aube-lock ran.
   renovate-verify:
     needs: [lint, test, lighthouse, build]
-    if:
-      github.event_name == 'pull_request' && !startsWith(github.head_ref,
-      'renovate/')
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - name: Non-Renovate merge gate
-        run:
-          echo "CI jobs green; renovate-verify satisfied for non-Renovate PRs."
+      - name: Merge gate
+        run: echo "CI jobs green; renovate-verify satisfied."
 
   # Check if changes are docs-only (for release and pages deployment)
   check-docs-only:

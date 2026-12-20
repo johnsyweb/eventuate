@@ -122,6 +122,10 @@ release job pushes changelog commits over SSH with the write deploy key titled
 otherwise push to the HTTPS `repository` URL with `GITHUB_TOKEN`. Keep only that
 write key — every write deploy key inherits the bypass.
 
+Required jobs must never be skipped on Renovate pull requests: GitHub treats a
+skipped check as passing, so auto-merge would fire before the real result
+arrives.
+
 To re-publish the latest (or a chosen) GitHub Release to any store: **Actions →
 Publish stores → Run workflow**, pick `amo` / `chrome` / `edge` / `all`, and
 optionally a version tag.
