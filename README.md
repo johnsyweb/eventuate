@@ -117,8 +117,10 @@ listing screenshots stay manual.
 ([johnsyweb/github-infra](https://github.com/johnsyweb/github-infra) ruleset).
 `GITHUB_TOKEN` cannot bypass that ruleset on this user-owned account, so the
 release job pushes changelog commits over SSH with the write deploy key titled
-`semantic-release` (Actions secret `RELEASE_DEPLOY_KEY`). Keep only that write
-key — every write deploy key inherits the bypass.
+`semantic-release` (Actions secret `RELEASE_DEPLOY_KEY`). The `release`
+`repositoryUrl` in `package.json` is the SSH URL because semantic-release would
+otherwise push to the HTTPS `repository` URL with `GITHUB_TOKEN`. Keep only that
+write key — every write deploy key inherits the bypass.
 
 To re-publish the latest (or a chosen) GitHub Release to any store: **Actions →
 Publish stores → Run workflow**, pick `amo` / `chrome` / `edge` / `all`, and
