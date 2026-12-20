@@ -1,3 +1,11 @@
+## [1.22.3](https://github.com/johnsyweb/eventuate/compare/v1.22.2...v1.22.3) (2026-12-20)
+
+### Bug Fixes
+
+* **docs:** give the bookmarklet page its own meta description ([4711f18](https://github.com/johnsyweb/eventuate/commit/4711f18332b6666f63650dc5d4fc808712d33ed0))
+* **docs:** include the /eventuate base path in og:url ([dc763a2](https://github.com/johnsyweb/eventuate/commit/dc763a29d0ed14291e37aace51060ad6476fe2c7))
+* **docs:** keep eventuate.user.js out of sitemap.xml ([4529780](https://github.com/johnsyweb/eventuate/commit/4529780c3dac6d7a3c1e59dd04107d0de0fe7296))
+
 ## [1.22.2](https://github.com/johnsyweb/eventuate/compare/v1.22.1...v1.22.2) (2026-12-20)
 
 ### Bug Fixes
