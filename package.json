@@ -26,7 +26,7 @@
     "changelog": "conventional-changelog -i CHANGELOG.md -s",
     "commit": "cz",
     "commitlint": "commitlint --edit",
-    "docs:build": "aube run build && cd docs && bundle install && bundle exec jekyll build",
+    "docs:build": "aube run build && cd docs && bundle install && bundle exec jekyll build --strict_front_matter",
     "docs:install": "aube run build && cd docs && bundle install",
     "docs:serve": "aube run build && cd docs && bundle install && bundle exec jekyll serve",
     "lighthouse": "tsx script/lib/run-lighthouse.ts",
