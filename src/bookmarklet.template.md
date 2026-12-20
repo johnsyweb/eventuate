@@ -1,6 +1,9 @@
 ---
 layout: default
 title: Eventuate Bookmarklet
+description:
+  Install the Eventuate bookmarklet to extract parkrun event data for report
+  writing on browsers without a userscript manager, such as Safari on iOS.
 redirect_from: /bookmarklet.html
 ---
 
