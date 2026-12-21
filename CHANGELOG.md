@@ -1,3 +1,9 @@
+## [1.22.6](https://github.com/johnsyweb/eventuate/compare/v1.22.5...v1.22.6) (2026-12-21)
+
+### Bug Fixes
+
+* **deps:** override parse5 to 8.1.1 for GHSA-wp8c-jm64-5g84 ([32334f7](https://github.com/johnsyweb/eventuate/commit/32334f725227015019bff9f07612293967b5f5b4))
+
 ## [1.22.5](https://github.com/johnsyweb/eventuate/compare/v1.22.4...v1.22.5) (2026-12-20)
 
 ### Bug Fixes
