@@ -200,3 +200,8 @@ Available under the [MIT License](LICENSE.txt).
 [bookmarklet]: https://www.johnsy.com/eventuate/bookmarklet/
 [semantic-release]: https://github.com/semantic-release/semantic-release
 [eventuate-results-summary-image]: ./docs/images/eventuate-results-summary.png
+
+## Dependency audit
+
+Dependencies are audited on every pull request and push to `main`, and weekly by
+the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.

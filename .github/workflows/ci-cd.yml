@@ -132,6 +132,9 @@ jobs:
       - name: Bootstrap dependencies
         run: mise run bootstrap
 
+      - name: Audit
+        run: ./script/audit
+
       - name: Build
         run: aube run build
 
