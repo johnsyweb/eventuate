@@ -24,7 +24,7 @@ env:
   PUPPETEER_SKIP_DOWNLOAD: true
 
 concurrency:
-  group: 'pages'
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
