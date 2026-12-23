@@ -1,0 +1,13 @@
+name: aube-audit
+
+on:
+  schedule:
+    - cron: '0 20 * * 0' # Monday morning in Melbourne
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    uses: johnsyweb/renovate-config/.github/workflows/aube-audit.yml@49f525c0e3f3f89d7d8410b5bd53d2cdf5a7e7d0
