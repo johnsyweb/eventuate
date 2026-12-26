@@ -2,7 +2,7 @@
 node = "latest"
 "aube" = "2.12.1"
 ruby = "4.0.10"
-hk = { version = "2.18.0", postinstall = "hk install --mise" }
+hk = { version = "2.19.0", postinstall = "hk install --mise" }
 
 [env]
 HK_MISE = "1"
