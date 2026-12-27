@@ -9,7 +9,7 @@ Dependabot does not refresh `aube-lock.yaml`, and the Monday `aube-update` workf
 ## Decision
 
 1. **Mend Renovate (hosted)** owns npm, Bundler, Docker, and GitHub Actions updates via [johnsyweb/renovate-config](https://github.com/johnsyweb/renovate-config).
-2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild` (lint, units, build, web-ext lint, audit, Lighthouse), and publishes Check Runs on the final HEAD (mirrors of `lint`, `test`, `lighthouse`, and `build`). CI/CD validation jobs also run on Renovate PRs: GitHub counts a skipped required check as passing, so skipping them let auto-merge fire before aube-lock had published its result (#298, #299 merged with failing builds).
+2. **aube-lock workflow** on `renovate/**` regenerates `aube-lock.yaml`, runs `./script/cibuild` (lint, units, build, web-ext lint, audit, Lighthouse), and publishes the `renovate-verify` Check Run on the final HEAD. After a lockfile commit it starts the CI workflows with `workflow_dispatch`, so the real required checks run on that commit. It never publishes copies of those checks: a copy can pass before the real CI has finished. CI/CD validation jobs also run on Renovate PRs: GitHub counts a skipped required check as passing, so skipping them let auto-merge fire before aube-lock had published its result (#298, #299 merged with failing builds).
 3. **Renovate membership** is declared in [johnsyweb/github-infra](https://github.com/johnsyweb/github-infra).
 4. **Atomic cutover** — remove `.github/dependabot.yml`, `dependabot-auto-merge.yml`, and `aube-update.yml` in the same change as Renovate lands.
 5. **Cooling** — Renovate `minimumReleaseAge: 7 days`; aube `minimumReleaseAge: 10080` (minutes).

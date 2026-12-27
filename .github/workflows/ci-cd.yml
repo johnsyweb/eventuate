@@ -380,7 +380,7 @@ jobs:
     needs: [build, check-docs-only, lighthouse]
     if: |
       github.event_name == 'release' ||
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.check-docs-only.outputs.should-deploy-pages == 'true')
     runs-on: ubuntu-latest
     environment:
