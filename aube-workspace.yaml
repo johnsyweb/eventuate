@@ -6,11 +6,6 @@ packageManagerStrictVersion: true
 minimumReleaseAge: 10080
 # Packages whose only advisory-patched releases are still inside minimumReleaseAge.
 minimumReleaseAgeExclude:
-  - legacy-javascript
-  - fast-uri
-  - ws
-  - glob
-  - path-scurry
   - node-forge@1.6.0
 
 # chromium-bidi ≤17.x used GitHub Actions OIDC trusted publishing; Chrome-for-Testing
