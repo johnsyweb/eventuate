@@ -74,6 +74,7 @@ Useful tasks:
 | `mise run server`     | Run the extension in Firefox                                   |
 | `mise run package`    | Package Firefox and Chromium zips                              |
 | `mise run docs:serve` | Jekyll docs at `localhost:4000/eventuate/`                     |
+| `mise run todos`      | Fail on overdue age-out markers (needs Docker)                 |
 | `mise run cibuild`    | Full CI checks locally (lint, tests, build, audit, Lighthouse) |
 
 `mise run build` writes artefacts that are not checked into git:
@@ -205,3 +206,13 @@ Available under the [MIT License](LICENSE.txt).
 
 Dependencies are audited on every pull request and push to `main`, and weekly by
 the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
+
+When a security fix is too new for `minimumReleaseAge`, add that release to
+`minimumReleaseAgeExclude` in [`aube-workspace.yaml`](aube-workspace.yaml) and
+mark the line with an `AGE-OUT` comment. [glyptodont][glyptodont] fails CI and
+`mise run cibuild` once a marker is more than seven days old, so the exclusion
+is removed after the release has aged out. Run the check with `mise run todos`,
+which needs [Docker](https://docs.docker.com/get-docker/) and the full git
+history.
+
+[glyptodont]: https://github.com/johnsyweb/glyptodont

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+#MISE description="Fail on age-out markers older than the release-age window"
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+glyptodont_image="johnsyweb/glyptodont:2.0.0@sha256:d6a0dc9a28d6b686292b669dde453635e22c63d4e4c0e9a51d2a1c481d811754"
+
+# Marker ages come from git blame; a shallow clone makes every line look as new
+# as the tip commit, so the age check would silently pass.
+require_full_history() {
+  if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+    echo "script/todos needs full git history; run 'git fetch --unshallow' (fetch-depth: 0 in CI)." >&2
+    exit 1
+  fi
+}
+
+require_full_history
+
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  --volume "$PWD:/src:ro" \
+  "$glyptodont_image" \
+  --directory /src
