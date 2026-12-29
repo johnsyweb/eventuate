@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   aube-lock:
-    uses: johnsyweb/renovate-config/.github/workflows/aube-lock.yml@d7cb54746c274b8688fe986c1efc563dde0fad93
+    uses: johnsyweb/renovate-config/.github/workflows/aube-lock.yml@63c653b4fa522e02cc1ae158e53147507f24f212
     with:
       verify_command: ./script/cibuild
       check_name: renovate-verify
