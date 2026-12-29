@@ -1,0 +1,9 @@
+---
+# Keep in step with minimumReleaseAge (7 days) in aube-workspace.yaml.
+max_age_in_days: 7
+# The vendored gems in docs/vendor are full of TODOs, so only this marker counts.
+keywords:
+  - AGE-OUT
+documentation_files:
+  - .glyptodont.yaml
+  - README.md

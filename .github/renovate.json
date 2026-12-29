@@ -1,6 +1,17 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>johnsyweb/renovate-config"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "glyptodont image pinned in script/todos",
+      "managerFilePatterns": ["/^script/todos$/"],
+      "matchStrings": [
+        "glyptodont_image=\"(?<depName>[^:\"]+):(?<currentValue>[^@\"]+)@(?<currentDigest>sha256:[a-f0-9]+)\""
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
   "packageRules": [
     {
       "description": "Stay on TypeScript 6 until ts-jest peers allow 7+",
