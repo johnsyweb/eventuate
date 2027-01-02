@@ -1,5 +1,8 @@
 source 'https://rubygems.org'
 
+# AGE-OUT: unpin eventmachine once a release after 1.2.7, which does not build on Ruby 4.1, is out.
+gem 'eventmachine', git: 'https://github.com/eventmachine/eventmachine.git',
+                    ref: 'e4f55083c576148e97c50cfdb6714b32eff224f6'
 gem 'jekyll'
 gem 'jekyll-redirect-from'
 gem 'bigdecimal'

@@ -1,7 +1,7 @@
 [tools]
 node = "latest"
 "aube" = "2.13.0"
-ruby = "4.0.10"
+ruby = "4.1.0"
 hk = { version = "2.19.0", postinstall = "hk install --mise" }
 
 [env]
