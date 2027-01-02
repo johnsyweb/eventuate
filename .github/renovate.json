@@ -20,6 +20,12 @@
       "enabled": false
     },
     {
+      "description": "Stay on ts-loader 9 until TypeScript 7 is allowed; ts-loader 10 requires TypeScript 7.1+",
+      "matchPackageNames": ["ts-loader"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "description": "hk 2.20.0 packslip is signed from main; mise requires a tag identity",
       "matchPackageNames": ["hk"],
       "allowedVersions": "!/2\\.20\\.0/"
