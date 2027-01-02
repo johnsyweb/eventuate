@@ -1,0 +1,12 @@
+description:
+  "Extracts information from parkrun event result pages for inclusion in
+  reports. It's not a run report generator as such, but will help you write a
+  weekly report for an event."
+homepage: 'https://www.johnsy.com/eventuate/'
+topics:
+  - bookmarklet
+  - chrome-extension
+  - firefox-extension
+  - parkrun
+  - userscript
+  - webextension
