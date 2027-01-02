@@ -18,6 +18,12 @@
       "matchPackageNames": ["typescript"],
       "matchUpdateTypes": ["major"],
       "enabled": false
+    },
+    {
+      "description": "Stay on ts-loader 9 until TypeScript 7 is allowed; ts-loader 10 requires TypeScript 7.1+",
+      "matchPackageNames": ["ts-loader"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
     }
   ]
 }
