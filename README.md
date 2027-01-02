@@ -209,10 +209,10 @@ the [`aube-audit`](.github/workflows/aube-audit.yml) workflow.
 
 When a security fix is too new for `minimumReleaseAge`, add that release to
 `minimumReleaseAgeExclude` in [`aube-workspace.yaml`](aube-workspace.yaml) and
-mark the line with an `AGE-OUT` comment. Mark a temporary Renovate hold the same
-way. [glyptodont][glyptodont] fails CI and `mise run cibuild` once a marker is
-more than seven days old, so the exclusion or hold is removed after it has aged
-out. Run the check with `mise run todos`, which needs
+mark the line with an `AGE-OUT` comment. Mark a temporary Renovate hold or gem
+pin the same way. [glyptodont][glyptodont] fails CI and `mise run cibuild` once
+a marker is more than seven days old, so the exclusion, hold, or pin is removed
+after it has aged out. Run the check with `mise run todos`, which needs
 [Docker](https://docs.docker.com/get-docker/) and the full git history. The
 marker is `AGE-OUT` rather than `TODO` because the vendored gems in
 `docs/vendor` contain many `TODO` comments.

@@ -7,3 +7,4 @@ keywords:
 documentation_files:
   - .glyptodont.yaml
   - README.md
+  - docs/Gemfile
