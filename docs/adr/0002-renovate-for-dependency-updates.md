@@ -18,6 +18,7 @@ Dependabot does not refresh `aube-lock.yaml`, and the Monday `aube-update` workf
 8. **Local** — `mise run update-deps` runs `aube outdated` then `aube update` (within ranges). `mise run update` remains “refresh after git pull”.
 9. **allowBuilds** — fail closed; human review when a new lifecycle script appears.
 10. **TypeScript** — block major bumps until ts-jest peers allow 7+.
+11. **hk** — skip 2.20.0 until a later release is signed from a version tag. mise rejects its packslip because the release workflow ran on `main`.
 
 ## Considered options
 
